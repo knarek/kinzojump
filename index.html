@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5ead1" />
+    <meta
+      name="description"
+      content="Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim."
+    />
+    <title>Kinzo Jump — uma aventura sem fim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Kinzo Jump, início">
+          <span class="brand-mark" aria-hidden="true">k.</span>
+          <span class="brand-name">kinzo<span>jump</span></span>
+        </a>
+        <div class="top-note"><span class="live-dot"></span> uma aventura sem fim</div>
+        <button class="icon-button" id="pause-button" type="button" aria-label="Pausar jogo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14M16 5v14" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="game-section" aria-label="Jogo Kinzo Jump">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">O pequeno aventureiro</p>
+            <h1>Pule, Kinzo, <span>pule!</span></h1>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div class="stat">
+              <span class="stat-label">DISTÂNCIA</span>
+              <span class="stat-value"><span id="distance">0</span><small> m</small></span>
+            </div>
+            <span class="stat-divider"></span>
+            <div class="stat">
+              <span class="stat-label">RECORDE</span>
+              <span class="stat-value"><span id="best">0</span><small> m</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-frame">
+          <div class="scene-wrap">
+            <svg
+              id="scene"
+              class="scene"
+              viewBox="0 0 1000 560"
+              preserveAspectRatio="xMinYMid slice"
+              role="img"
+              aria-label="Kinzo correndo por uma trilha entre árvores e montanhas, às vezes com corvos pousados ou rasantes"
+            >
+              <defs>
+                <linearGradient id="sky-gradient" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0" stop-color="#f8dca9" />
+                  <stop offset="0.55" stop-color="#f8c58d" />
+                  <stop offset="1" stop-color="#efaa7a" />
+                </linearGradient>
+                <linearGradient id="mountain-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#82928a" />
+                  <stop offset="1" stop-color="#627e76" />
+                </linearGradient>
+                <linearGradient id="trail-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#bd8056" />
+                  <stop offset="1" stop-color="#a66749" />
+                </linearGradient>
+                <linearGradient id="night-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#182345" />
+                  <stop offset="1" stop-color="#354366" />
+                </linearGradient>
+                <pattern id="trail-speckles" width="86" height="48" patternUnits="userSpaceOnUse">
+                  <ellipse cx="12" cy="12" rx="2.2" ry="1.2" fill="#704a43" opacity=".22" />
+                  <ellipse cx="57" cy="35" rx="3" ry="1.5" fill="#f3c58b" opacity=".3" />
+                  <circle cx="76" cy="8" r="1.2" fill="#704a43" opacity=".25" />
+                </pattern>
+                <g id="mountain-tile">
+                  <path
+                    d="M0 350 82 268l41 36 96-112 69 79 90-119 96 133 69-78 93 101 78-110 87 90 76-61 63 67v74H0Z"
+                    fill="url(#mountain-gradient)"
+                  />
+                  <path d="m219 192 69 79-32-12-19 10-19-22-20 2Z" fill="#d9d4bd" opacity=".76" />
+                  <path d="m378 152 96 133-40-24-26 8-29-28-24 4Z" fill="#eee0c5" opacity=".82" />
+                  <path d="m636 224 78 84-35-18-22 8-22-26-20 1Z" fill="#dcd7c0" opacity=".7" />
+                  <path
+                    d="M0 342q155-36 292 3t280-3q205-50 428 7v34H0Z"
+                    fill="#748778"
+                    opacity=".7"
+                  />
+                </g>
+                <g id="forest-tile">
+                  <path d="M0 385Q210 340 430 383t570-2v62H0Z" fill="#526b50" />
+                  <g fill="#3c5946">
+                    <path d="m15 399 35-126 35 126Z" /><path d="m38 399 12-84 23 84Z" fill="#49674c" />
+                    <path d="m104 403 47-162 48 162Z" /><path d="m134 403 17-106 28 106Z" fill="#49674c" />
+                    <path d="m213 394 39-133 41 133Z" /><path d="m237 394 15-87 25 87Z" fill="#49674c" />
+                    <path d="m302 401 48-168 49 168Z" /><path d="m330 401 20-112 29 112Z" fill="#49674c" />
+                    <path d="m418 397 40-140 44 140Z" /><path d="m444 397 14-93 29 93Z" fill="#49674c" />
+                    <path d="m525 405 49-173 50 173Z" /><path d="m555 405 19-114 31 114Z" fill="#49674c" />
+                    <path d="m665 397 39-136 43 136Z" /><path d="m690 397 14-88 30 88Z" fill="#49674c" />
+                    <path d="m766 406 53-180 54 180Z" /><path d="m799 406 20-117 32 117Z" fill="#49674c" />
+                    <path d="m899 400 43-151 44 151Z" /><path d="m926 400 16-98 31 98Z" fill="#49674c" />
+                  </g>
+                  <g fill="#789063" opacity=".8">
+                    <circle cx="96" cy="375" r="18" /><circle cx="188" cy="381" r="21" />
+                    <circle cx="393" cy="381" r="24" /><circle cx="632" cy="380" r="24" />
+                    <circle cx="864" cy="382" r="21" />
+                  </g>
+                </g>
+                <g id="dog-art">
+                  <g id="dog-tail">
+                    <path d="M-27-30q-14-10-11-19 2-6 8-3 5 2 2 7" fill="none" stroke="#cc7040" stroke-width="7" stroke-linecap="round" />
+                  </g>
+                  <g id="leg-back-left" transform="translate(-19 -13)">
+                    <path d="M0 0v12" fill="none" stroke="#a95435" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g id="leg-back-right" transform="translate(-5 -13)">
+                    <path d="M0 0v12" fill="none" stroke="#c66b40" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g id="dog-body">
+                    <ellipse cx="-5" cy="-23" rx="29" ry="19" fill="#cc7040" />
+                    <ellipse cx="-18" cy="-10" rx="8" ry="15" fill="#ad5735" />
+                  </g>
+                  <g id="leg-front-left" transform="translate(10 -13)">
+                    <path d="M0 0v12" fill="none" stroke="#743e32" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g id="leg-front-right" transform="translate(24 -13)">
+                    <path d="M0 0v11" fill="none" stroke="#8c4933" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g id="dog-collar">
+                    <path d="M-4-31q12 4 25-2l2 7q-14 8-27 2Z" fill="#f3bd55" />
+                    <circle cx="17" cy="-29" r="3" fill="#fff1d1" />
+                  </g>
+                  <g id="dog-head">
+                    <path d="M-25-37Q-47-51-39-69q5-11 13-1l16 20Z" fill="#a94e32" />
+                    <path d="M-31-42q-10-13-5-21 7 3 12 13Z" fill="#e89059" />
+                    <ellipse cx="13" cy="-47" rx="25" ry="24" fill="#d87a45" />
+                    <path d="M-3-60q-12-20 0-22 13 0 15 18Z" fill="#a94e32" />
+                    <path d="M0-60q-5-12-2-16 7 2 11 14Z" fill="#f0a26e" />
+                    <path d="M27-60q15-21 23-10 5 9-9 24Z" fill="#b55c38" />
+                    <path d="M33-59q9-10 12-8-2 8-9 13Z" fill="#ed9a65" />
+                    <ellipse cx="28" cy="-42" rx="14" ry="10" fill="#f3c99e" />
+                    <circle cx="19" cy="-51" r="2.8" fill="#382a27" />
+                    <circle cx="37" cy="-45" r="4.3" fill="#211e20" />
+                    <path d="M9-30q9 7 19 1" fill="none" stroke="#efc68e" stroke-width="3" stroke-linecap="round" />
+                    <path d="M-17-35q9-7 18-3" fill="none" stroke="#f4b47d" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                </g>
+              </defs>
+
+              <rect width="1000" height="560" fill="url(#sky-gradient)" />
+              <circle id="sun" cx="762" cy="128" r="46" fill="#ffe5aa" opacity=".9" />
+              <g id="stars" fill="#fff2cf" opacity="0">
+                <circle cx="121" cy="78" r="2" /><circle cx="278" cy="125" r="1.7" />
+                <circle cx="466" cy="70" r="2.2" /><circle cx="612" cy="112" r="1.5" />
+                <circle cx="870" cy="65" r="2" /><circle cx="926" cy="158" r="1.4" />
+                <circle cx="349" cy="164" r="1.4" /><circle cx="704" cy="52" r="1.5" />
+              </g>
+              <g id="mountains">
+                <use href="#mountain-tile" x="0" />
+                <use href="#mountain-tile" x="1000" />
+              </g>
+              <g id="forest">
+                <use href="#forest-tile" x="0" />
+                <use href="#forest-tile" x="1000" />
+              </g>
+              <path d="M0 421Q180 408 360 420t350-1q154-11 290 0v139H0Z" fill="#738553" />
+              <path d="M0 440Q225 429 470 441t530-2v121H0Z" fill="url(#trail-gradient)" />
+              <path d="M0 440Q225 429 470 441t530-2v121H0Z" fill="url(#trail-speckles)" />
+              <path d="M0 440Q225 429 470 441t530-2" fill="none" stroke="#d3a16c" stroke-width="4" opacity=".8" />
+              <g id="scenery" aria-hidden="true"></g>
+              <g id="obstacles" aria-hidden="true"></g>
+              <ellipse id="dog-shadow" cx="203" cy="437" rx="34" ry="7" fill="#573e35" opacity=".26" />
+              <g id="dog" transform="translate(203 438)">
+                <use href="#dog-art" />
+              </g>
+              <rect id="night-overlay" width="1000" height="560" fill="url(#night-gradient)" opacity="0" />
+              <rect x="0" y="0" width="1000" height="560" fill="none" stroke="#fff4dd" stroke-width="2" opacity=".5" />
+            </svg>
+
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-caption"><span class="caption-sparkle">✳</span> trilha da serra</div>
+            <div class="weather-pill"><span class="weather-icon">☀</span><span id="time-of-day">FIM DE TARDE</span></div>
+
+            <div class="overlay" id="start-overlay">
+              <div class="overlay-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> seu parceiro de aventuras</span>
+                <h2>Pequeno no tamanho.<br /><span>Gigante na coragem.</span></h2>
+                <p>Pule pedras pequenas e médias; acelere para saltar as grandes. Abaixe-se nas mesas e nos rasantes; pule se um corvo pousar!</p>
+                <button class="primary-button" id="start-button" type="button">
+                  Começar aventura <span aria-hidden="true">→</span>
+                </button>
+                <span class="start-hint">⏎ &nbsp; ou aperte espaço</span>
+              </div>
+            </div>
+
+            <div class="overlay hidden" id="pause-overlay">
+              <div class="overlay-card compact-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> pausa para um petisco?</span>
+                <h2>Respira, Kinzo.</h2>
+                <p>A trilha fica por aqui. Quando estiver pronto, é só continuar.</p>
+                <button class="primary-button" id="resume-button" type="button">
+                  Continuar <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overlay hidden" id="gameover-overlay">
+              <div class="overlay-card compact-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> toda aventura merece uma pausa</span>
+                <h2 id="gameover-title">Ops, Kinzo!</h2>
+                <p id="gameover-copy">Uma trilha e tanto! Que tal tentar mais uma vez?</p>
+                <button class="primary-button" id="restart-button" type="button">
+                  Tentar de novo <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="touch-controls" aria-label="Controles táteis">
+              <button type="button" data-control="ArrowLeft" aria-label="Diminuir velocidade">←</button>
+              <button type="button" data-control="ArrowDown" aria-label="Abaixar e andar devagar">↓</button>
+              <button type="button" data-control="ArrowUp" aria-label="Pular">↑</button>
+              <button type="button" data-control="ArrowRight" aria-label="Correr">→</button>
+            </div>
+          </div>
+          <div class="frame-footer">
+            <span><span class="footer-paw">✳</span> cuidado com pedras, mesas e corvos</span>
+            <span class="daylight-meter"><span id="daylight-progress"></span></span>
+            <span id="daylight-label">O sol ainda está alto</span>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="controls-title">
+            <span class="keyboard-icon" aria-hidden="true">⌘</span>
+            <div><strong>Como brincar</strong><small>você no controle!</small></div>
+          </div>
+          <span class="controls-separator"></span>
+          <div class="control-item">
+            <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
+            <span><strong>Dosar o passo</strong><small>acelere nas pedras grandes</small></span>
+          </div>
+          <div class="control-item">
+            <kbd>↑</kbd>
+            <span><strong>Pular</strong><small>pedras e corvos pousados</small></span>
+          </div>
+          <div class="control-item">
+            <kbd>↓</kbd>
+            <span><strong>Abaixar</strong><small>mesas e corvos rasantes</small></span>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>feito com carinho para o Kinzo <span class="heart">♥</span></span>
+          <span>UMA TRILHA, INFINITAS AVENTURAS</span>
+        </footer>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
