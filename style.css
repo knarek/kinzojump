@@ -142,7 +142,10 @@ h1, h2, p { margin-top: 0; }
 kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; padding: 0 5px; border: 1px solid #e7dece; border-bottom-width: 2px; border-radius: 7px; background: #fffaf1; color: #777364; font: 600 14px "DM Sans", sans-serif; }
 .key-group { display: flex; gap: 3px; }
 .page-footer { display: flex; justify-content: space-between; padding: 20px 2px 24px; color: #9e947f; font-size: 9px; font-weight: 600; letter-spacing: .025em; }
-.page-footer > span:last-child { font-size: 8px; letter-spacing: .15em; }
+.page-footer .footer-tagline { font-size: 8px; letter-spacing: .15em; }
+.footer-source { display: flex; align-items: center; gap: 7px; letter-spacing: normal; }
+.footer-source a { color: inherit; overflow-wrap: anywhere; text-decoration: none; }
+.footer-source a:hover { color: #c76d43; text-decoration: underline; }
 .heart { color: #cf8055; }
 
 @media (max-width: 760px) {
@@ -192,8 +195,9 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
   .control-item { min-width: calc(50% - 5px); gap: 7px; }
   .control-item strong, .controls-title strong { font-size: 9px; }
   .control-item small, .controls-title small { font-size: 8px; }
-  .page-footer { padding-top: 15px; font-size: 8px; }
-  .page-footer > span:last-child { font-size: 7px; }
+  .page-footer { flex-wrap: wrap; gap: 8px 14px; padding-top: 15px; font-size: 8px; }
+  .page-footer .footer-tagline { font-size: 7px; }
+  .footer-source { flex: 1 1 100%; justify-content: center; flex-wrap: wrap; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
