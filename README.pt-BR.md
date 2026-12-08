@@ -13,6 +13,7 @@ Uma aventura infinita de plataforma: ajude Kinzo, um cachorrinho ruivo, a correr
   - **↑** pula sobre as pedras e os corvos pousados.
   - **↓** faz Kinzo rastejar sob as mesas e desviar dos corvos rasantes.
 - Pressione **Esc** ou **P** para pausar ou continuar.
+- Escolha português ou inglês no seletor ao lado do botão de pausa; a preferência fica salva no navegador.
 
 Também há controles táteis na tela para jogar em dispositivos móveis.
 
@@ -42,5 +43,6 @@ Depois, acesse <http://localhost:8000>.
 ## Arquivos
 
 - `index.html` — estrutura da página e cena SVG.
+- `kinzo-icon.svg` — ícone circular do rosto do Kinzo, usado como logo e favicon.
 - `style.css` — estilos e layout responsivo.
 - `game.js` — controles, animações, obstáculos e regras do jogo.

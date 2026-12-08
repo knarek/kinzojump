@@ -1,4 +1,114 @@
 (() => {
+  const translations = {
+    "pt-BR": {
+      pageTitle: "Kinzo Jump — uma aventura sem fim",
+      description: "Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim.",
+      brandAria: "Kinzo Jump, início",
+      languageLabel: "Idioma",
+      pauseGame: "Pausar jogo",
+      resumeGame: "Continuar jogo",
+      tagline: "uma aventura sem fim",
+      gameSection: "Jogo Kinzo Jump",
+      eyebrow: "O pequeno aventureiro",
+      headingStart: "Pule, Kinzo,",
+      headingEnd: "pule!",
+      distance: "DISTÂNCIA",
+      best: "RECORDE",
+      sceneDescription: "Kinzo correndo por uma trilha entre árvores e montanhas, às vezes com corvos pousados ou rasantes",
+      sceneCaption: "trilha da serra",
+      timeDusk: "ANOITECENDO",
+      timeAfternoon: "FIM DE TARDE",
+      daylightSunset: "O sol está se pondo",
+      daylightPassing: "O dia está passando",
+      daylightHigh: "O sol ainda está alto",
+      startEyebrow: "seu parceiro de aventuras",
+      startTitle: "Pequeno no tamanho.",
+      startTitleAccent: "Gigante na coragem.",
+      instructions: "Pule pedras pequenas e médias; acelere para saltar as grandes. Abaixe-se nas mesas e nos rasantes; pule se um corvo pousar!",
+      startButton: "Começar aventura",
+      startHint: "⏎ ou aperte espaço",
+      pauseEyebrow: "pausa para um petisco?",
+      pauseTitle: "Respira, Kinzo.",
+      pauseCopy: "A trilha fica por aqui. Quando estiver pronto, é só continuar.",
+      resumeButton: "Continuar",
+      gameoverEyebrow: "toda aventura merece uma pausa",
+      gameoverNewTitle: "Novo recorde, Kinzo!",
+      gameoverTitle: "Ops, Kinzo!",
+      gameoverNewCopy: "Você correu {distance} metros! Que aventura incrível.",
+      gameoverCopy: "Uma trilha e tanto: {distance} metros! Que tal tentar mais uma vez?",
+      restartButton: "Tentar de novo",
+      touchControls: "Controles táteis",
+      slowDown: "Diminuir velocidade",
+      crouch: "Abaixar e andar devagar",
+      jump: "Pular",
+      run: "Correr",
+      obstacleWarning: "cuidado com pedras, mesas e corvos",
+      controlsTitle: "Como brincar",
+      controlsSubtitle: "você no controle!",
+      paceTitle: "Dosar o passo",
+      paceCopy: "acelere nas pedras grandes",
+      jumpCopy: "pedras e corvos pousados",
+      crouchTitle: "Abaixar",
+      crouchCopy: "mesas e corvos rasantes",
+      footerMade: "feito com carinho para o Kinzo",
+      footerTagline: "UMA TRILHA, INFINITAS AVENTURAS",
+      byAuthor: "por Kosh Narek",
+    },
+    en: {
+      pageTitle: "Kinzo Jump — an endless adventure",
+      description: "Run with Kinzo through mountains, rocks, and tables with cats in an endless adventure.",
+      brandAria: "Kinzo Jump, home",
+      languageLabel: "Language",
+      pauseGame: "Pause game",
+      resumeGame: "Resume game",
+      tagline: "an endless adventure",
+      gameSection: "Kinzo Jump game",
+      eyebrow: "The little adventurer",
+      headingStart: "Jump, Kinzo,",
+      headingEnd: "jump!",
+      distance: "DISTANCE",
+      best: "BEST",
+      sceneDescription: "Kinzo running along a trail between trees and mountains, with crows sometimes perched or swooping",
+      sceneCaption: "mountain trail",
+      timeDusk: "DUSK",
+      timeAfternoon: "LATE AFTERNOON",
+      daylightSunset: "The sun is setting",
+      daylightPassing: "The day is moving along",
+      daylightHigh: "The sun is still high",
+      startEyebrow: "your adventure buddy",
+      startTitle: "Small in size.",
+      startTitleAccent: "Big on courage.",
+      instructions: "Jump over small and medium rocks; speed up to clear the big ones. Crouch to duck under tables and swooping crows; jump if a crow lands on the trail!",
+      startButton: "Start adventure",
+      startHint: "⏎ or press space",
+      pauseEyebrow: "time for a snack break?",
+      pauseTitle: "Take a breather, Kinzo.",
+      pauseCopy: "The trail can wait. When you're ready, keep going.",
+      resumeButton: "Continue",
+      gameoverEyebrow: "every adventure deserves a break",
+      gameoverNewTitle: "New record, Kinzo!",
+      gameoverTitle: "Oops, Kinzo!",
+      gameoverNewCopy: "You ran {distance} meters! What an adventure!",
+      gameoverCopy: "What a trail: {distance} meters! Want to try again?",
+      restartButton: "Try again",
+      touchControls: "Touch controls",
+      slowDown: "Slow down",
+      crouch: "Crouch and slow down",
+      jump: "Jump",
+      run: "Run",
+      obstacleWarning: "watch out for rocks, tables, and crows",
+      controlsTitle: "How to play",
+      controlsSubtitle: "you're in control!",
+      paceTitle: "Set your pace",
+      paceCopy: "speed up for large rocks",
+      jumpCopy: "rocks and perched crows",
+      crouchTitle: "Crouch",
+      crouchCopy: "tables and swooping crows",
+      footerMade: "made with love for Kinzo",
+      footerTagline: "ONE TRAIL, ENDLESS ADVENTURES",
+      byAuthor: "by Kosh Narek",
+    },
+  };
   const SVG_NS = "http://www.w3.org/2000/svg";
   const scene = document.querySelector("#scene");
   const dog = document.querySelector("#dog");
@@ -27,6 +137,9 @@
   const pauseOverlay = document.querySelector("#pause-overlay");
   const gameoverOverlay = document.querySelector("#gameover-overlay");
   const pauseButton = document.querySelector("#pause-button");
+  const languageSelect = document.querySelector("#language-select");
+  const gameoverTitleLabel = document.querySelector("#gameover-title");
+  const gameoverCopyLabel = document.querySelector("#gameover-copy");
   const startButton = document.querySelector("#start-button");
   const resumeButton = document.querySelector("#resume-button");
   const restartButton = document.querySelector("#restart-button");
@@ -67,6 +180,8 @@
   };
 
   let state = "ready";
+  let language = localStorage.getItem("kinzo-language") === "en" ? "en" : "pt-BR";
+  let gameResult = null;
   let lastFrame = 0;
   let elapsed = 0;
   let distance = 0;
@@ -81,6 +196,38 @@
   let crouchPose = 0;
 
   bestLabel.textContent = String(best);
+
+  function t(key) {
+    return translations[language][key];
+  }
+
+  function renderGameOver() {
+    if (!gameResult) return;
+    gameoverTitleLabel.textContent = t(gameResult.newRecord ? "gameoverNewTitle" : "gameoverTitle");
+    gameoverCopyLabel.textContent = t(gameResult.newRecord ? "gameoverNewCopy" : "gameoverCopy")
+      .replace("{distance}", String(gameResult.distance));
+  }
+
+  function applyLanguage() {
+    const messages = translations[language];
+    document.documentElement.lang = language;
+    document.title = messages.pageTitle;
+    languageSelect.value = language;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      element.textContent = messages[element.dataset.i18n];
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+      element.setAttribute("content", messages[element.dataset.i18nContent]);
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+      element.setAttribute("aria-label", messages[element.dataset.i18nAriaLabel]);
+    });
+    pauseButton.setAttribute("aria-label", t(state === "paused" ? "resumeGame" : "pauseGame"));
+    renderGameOver();
+    updateDusk(0);
+  }
+
+  applyLanguage();
 
   function svgElement(tag, attributes = {}) {
     const element = document.createElementNS(SVG_NS, tag);
@@ -541,6 +688,7 @@
   }
 
   function startGame() {
+    gameResult = null;
     elapsed = 0;
     distance = 0;
     speed = 180;
@@ -561,7 +709,7 @@
     pauseOverlay.classList.add("hidden");
     gameoverOverlay.classList.add("hidden");
     pauseButton.disabled = false;
-    pauseButton.setAttribute("aria-label", "Pausar jogo");
+    pauseButton.setAttribute("aria-label", t("pauseGame"));
     keys.clear();
     lastFrame = performance.now();
     requestAnimationFrame(frame);
@@ -572,12 +720,8 @@
     keys.clear();
     pauseButton.disabled = true;
     const roundedDistance = Math.floor(distance);
-    document.querySelector("#gameover-title").textContent =
-      roundedDistance > best ? "Novo recorde, Kinzo!" : "Ops, Kinzo!";
-    document.querySelector("#gameover-copy").textContent =
-      roundedDistance > best
-        ? `Você correu ${roundedDistance} metros! Que aventura incrível.`
-        : `Uma trilha e tanto: ${roundedDistance} metros! Que tal tentar mais uma vez?`;
+    gameResult = { newRecord: roundedDistance > best, distance: roundedDistance };
+    renderGameOver();
     if (roundedDistance > best) {
       localStorage.setItem("kinzo-best", String(roundedDistance));
       bestLabel.textContent = String(roundedDistance);
@@ -590,11 +734,11 @@
       state = "paused";
       keys.clear();
       pauseOverlay.classList.remove("hidden");
-      pauseButton.setAttribute("aria-label", "Continuar jogo");
+      pauseButton.setAttribute("aria-label", t("resumeGame"));
     } else if (!paused && state === "paused") {
       state = "running";
       pauseOverlay.classList.add("hidden");
-      pauseButton.setAttribute("aria-label", "Pausar jogo");
+      pauseButton.setAttribute("aria-label", t("pauseGame"));
       lastFrame = performance.now();
       requestAnimationFrame(frame);
     }
@@ -650,14 +794,14 @@
     sun.setAttribute("opacity", String(Math.max(0, 0.9 - dusk * 1.5)));
     daylightProgress.style.width = `${Math.max(0, 100 - (dusk / maxDusk) * 100)}%`;
     if (dusk > 0.46) {
-      timeLabel.textContent = "ANOITECENDO";
-      daylightLabel.textContent = "O sol está se pondo";
+      timeLabel.textContent = t("timeDusk");
+      daylightLabel.textContent = t("daylightSunset");
     } else if (dusk > 0.08) {
-      timeLabel.textContent = "FIM DE TARDE";
-      daylightLabel.textContent = "O dia está passando";
+      timeLabel.textContent = t("timeAfternoon");
+      daylightLabel.textContent = t("daylightPassing");
     } else {
-      timeLabel.textContent = "FIM DE TARDE";
-      daylightLabel.textContent = "O sol ainda está alto";
+      timeLabel.textContent = t("timeAfternoon");
+      daylightLabel.textContent = t("daylightHigh");
     }
   }
 
@@ -739,6 +883,7 @@
   }
 
   function keyDown(event) {
+    if (event.target === languageSelect) return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
     if (event.key === "Escape" || event.key.toLowerCase() === "p") {
       setPaused(state === "running");
@@ -763,6 +908,7 @@
   }
 
   function keyUp(event) {
+    if (event.target === languageSelect) return;
     keys.delete(event.key);
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
   }
@@ -774,6 +920,11 @@
   restartButton.addEventListener("click", startGame);
   resumeButton.addEventListener("click", () => setPaused(false));
   pauseButton.addEventListener("click", () => setPaused(state === "running"));
+  languageSelect.addEventListener("change", () => {
+    language = languageSelect.value;
+    localStorage.setItem("kinzo-language", language);
+    applyLanguage();
+  });
 
   document.querySelectorAll("[data-control]").forEach((button) => {
     const key = button.dataset.control;

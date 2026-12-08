@@ -7,8 +7,10 @@
     <meta
       name="description"
       content="Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim."
+      data-i18n-content="description"
     />
-    <title>Kinzo Jump — uma aventura sem fim</title>
+    <title data-i18n="pageTitle">Kinzo Jump — uma aventura sem fim</title>
+    <link rel="icon" type="image/svg+xml" href="kinzo-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,32 +22,39 @@
   <body>
     <main class="game-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Kinzo Jump, início">
-          <span class="brand-mark" aria-hidden="true">k.</span>
+        <a class="brand" href="#" aria-label="Kinzo Jump, início" data-i18n-aria-label="brandAria">
+          <img class="brand-mark" src="kinzo-icon.svg" alt="" aria-hidden="true" />
           <span class="brand-name">kinzo<span>jump</span></span>
         </a>
-        <div class="top-note"><span class="live-dot"></span> uma aventura sem fim</div>
-        <button class="icon-button" id="pause-button" type="button" aria-label="Pausar jogo" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5v14M16 5v14" />
-          </svg>
-        </button>
+        <div class="top-note"><span class="live-dot"></span><span data-i18n="tagline">uma aventura sem fim</span></div>
+        <div class="top-actions">
+          <label class="sr-only" for="language-select" data-i18n="languageLabel">Idioma / Language</label>
+          <select class="language-select" id="language-select" aria-label="Idioma" data-i18n-aria-label="languageLabel">
+            <option value="pt-BR">Português</option>
+            <option value="en">English</option>
+          </select>
+          <button class="icon-button" id="pause-button" type="button" aria-label="Pausar jogo" data-i18n-aria-label="pauseGame" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-      <section class="game-section" aria-label="Jogo Kinzo Jump">
+      <section class="game-section" aria-label="Jogo Kinzo Jump" data-i18n-aria-label="gameSection">
         <div class="game-heading">
           <div>
-            <p class="eyebrow">O pequeno aventureiro</p>
-            <h1>Pule, Kinzo, <span>pule!</span></h1>
+            <p class="eyebrow" data-i18n="eyebrow">O pequeno aventureiro</p>
+            <h1><span data-i18n="headingStart">Pule, Kinzo,</span> <span data-i18n="headingEnd">pule!</span></h1>
           </div>
           <div class="stats" aria-live="polite">
             <div class="stat">
-              <span class="stat-label">DISTÂNCIA</span>
+              <span class="stat-label" data-i18n="distance">DISTÂNCIA</span>
               <span class="stat-value"><span id="distance">0</span><small> m</small></span>
             </div>
             <span class="stat-divider"></span>
             <div class="stat">
-              <span class="stat-label">RECORDE</span>
+              <span class="stat-label" data-i18n="best">RECORDE</span>
               <span class="stat-value"><span id="best">0</span><small> m</small></span>
             </div>
           </div>
@@ -60,6 +69,7 @@
               preserveAspectRatio="xMinYMid slice"
               role="img"
               aria-label="Kinzo correndo por uma trilha entre árvores e montanhas, às vezes com corvos pousados ou rasantes"
+              data-i18n-aria-label="sceneDescription"
             >
               <defs>
                 <linearGradient id="sky-gradient" x1="0" y1="0" x2="0.8" y2="1">
@@ -189,52 +199,52 @@
             </svg>
 
             <div class="scene-vignette" aria-hidden="true"></div>
-            <div class="scene-caption"><span class="caption-sparkle">✳</span> trilha da serra</div>
+            <div class="scene-caption"><span class="caption-sparkle">✳</span> <span data-i18n="sceneCaption">trilha da serra</span></div>
             <div class="weather-pill"><span class="weather-icon">☀</span><span id="time-of-day">FIM DE TARDE</span></div>
 
             <div class="overlay" id="start-overlay">
               <div class="overlay-card">
-                <span class="card-eyebrow"><span class="paw">✦</span> seu parceiro de aventuras</span>
-                <h2>Pequeno no tamanho.<br /><span>Gigante na coragem.</span></h2>
-                <p>Pule pedras pequenas e médias; acelere para saltar as grandes. Abaixe-se nas mesas e nos rasantes; pule se um corvo pousar!</p>
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="startEyebrow">seu parceiro de aventuras</span></span>
+                <h2><span data-i18n="startTitle">Pequeno no tamanho.</span><br /><span data-i18n="startTitleAccent">Gigante na coragem.</span></h2>
+                <p data-i18n="instructions">Pule pedras pequenas e médias; acelere para saltar as grandes. Abaixe-se nas mesas e nos rasantes; pule se um corvo pousar!</p>
                 <button class="primary-button" id="start-button" type="button">
-                  Começar aventura <span aria-hidden="true">→</span>
+                  <span data-i18n="startButton">Começar aventura</span> <span aria-hidden="true">→</span>
                 </button>
-                <span class="start-hint">⏎ &nbsp; ou aperte espaço</span>
+                <span class="start-hint" data-i18n="startHint">⏎ &nbsp; ou aperte espaço</span>
               </div>
             </div>
 
             <div class="overlay hidden" id="pause-overlay">
               <div class="overlay-card compact-card">
-                <span class="card-eyebrow"><span class="paw">✦</span> pausa para um petisco?</span>
-                <h2>Respira, Kinzo.</h2>
-                <p>A trilha fica por aqui. Quando estiver pronto, é só continuar.</p>
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="pauseEyebrow">pausa para um petisco?</span></span>
+                <h2 data-i18n="pauseTitle">Respira, Kinzo.</h2>
+                <p data-i18n="pauseCopy">A trilha fica por aqui. Quando estiver pronto, é só continuar.</p>
                 <button class="primary-button" id="resume-button" type="button">
-                  Continuar <span aria-hidden="true">→</span>
+                  <span data-i18n="resumeButton">Continuar</span> <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
 
             <div class="overlay hidden" id="gameover-overlay">
               <div class="overlay-card compact-card">
-                <span class="card-eyebrow"><span class="paw">✦</span> toda aventura merece uma pausa</span>
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="gameoverEyebrow">toda aventura merece uma pausa</span></span>
                 <h2 id="gameover-title">Ops, Kinzo!</h2>
                 <p id="gameover-copy">Uma trilha e tanto! Que tal tentar mais uma vez?</p>
                 <button class="primary-button" id="restart-button" type="button">
-                  Tentar de novo <span aria-hidden="true">→</span>
+                  <span data-i18n="restartButton">Tentar de novo</span> <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
 
-            <div class="touch-controls" aria-label="Controles táteis">
-              <button type="button" data-control="ArrowLeft" aria-label="Diminuir velocidade">←</button>
-              <button type="button" data-control="ArrowDown" aria-label="Abaixar e andar devagar">↓</button>
-              <button type="button" data-control="ArrowUp" aria-label="Pular">↑</button>
-              <button type="button" data-control="ArrowRight" aria-label="Correr">→</button>
+            <div class="touch-controls" aria-label="Controles táteis" data-i18n-aria-label="touchControls">
+              <button type="button" data-control="ArrowLeft" aria-label="Diminuir velocidade" data-i18n-aria-label="slowDown">←</button>
+              <button type="button" data-control="ArrowDown" aria-label="Abaixar e andar devagar" data-i18n-aria-label="crouch">↓</button>
+              <button type="button" data-control="ArrowUp" aria-label="Pular" data-i18n-aria-label="jump">↑</button>
+              <button type="button" data-control="ArrowRight" aria-label="Correr" data-i18n-aria-label="run">→</button>
             </div>
           </div>
           <div class="frame-footer">
-            <span><span class="footer-paw">✳</span> cuidado com pedras, mesas e corvos</span>
+            <span><span class="footer-paw">✳</span> <span data-i18n="obstacleWarning">cuidado com pedras, mesas e corvos</span></span>
             <span class="daylight-meter"><span id="daylight-progress"></span></span>
             <span id="daylight-label">O sol ainda está alto</span>
           </div>
@@ -243,29 +253,29 @@
         <div class="controls-panel">
           <div class="controls-title">
             <span class="keyboard-icon" aria-hidden="true">⌘</span>
-            <div><strong>Como brincar</strong><small>você no controle!</small></div>
+            <div><strong data-i18n="controlsTitle">Como brincar</strong><small data-i18n="controlsSubtitle">você no controle!</small></div>
           </div>
           <span class="controls-separator"></span>
           <div class="control-item">
             <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
-            <span><strong>Dosar o passo</strong><small>acelere nas pedras grandes</small></span>
+            <span><strong data-i18n="paceTitle">Dosar o passo</strong><small data-i18n="paceCopy">acelere nas pedras grandes</small></span>
           </div>
           <div class="control-item">
             <kbd>↑</kbd>
-            <span><strong>Pular</strong><small>pedras e corvos pousados</small></span>
+            <span><strong data-i18n="jump">Pular</strong><small data-i18n="jumpCopy">pedras e corvos pousados</small></span>
           </div>
           <div class="control-item">
             <kbd>↓</kbd>
-            <span><strong>Abaixar</strong><small>mesas e corvos rasantes</small></span>
+            <span><strong data-i18n="crouchTitle">Abaixar</strong><small data-i18n="crouchCopy">mesas e corvos rasantes</small></span>
           </div>
         </div>
 
         <footer class="page-footer">
-          <span>feito com carinho para o Kinzo <span class="heart">♥</span></span>
-          <span class="footer-tagline">UMA TRILHA, INFINITAS AVENTURAS</span>
+          <span><span data-i18n="footerMade">feito com carinho para o Kinzo</span> <span class="heart">♥</span></span>
+          <span class="footer-tagline" data-i18n="footerTagline">UMA TRILHA, INFINITAS AVENTURAS</span>
           <span class="footer-source">
             <a href="https://github.com/knarek/kinzojump" target="_blank" rel="noopener noreferrer">https://github.com/knarek/kinzojump</a>
-            <a href="https://koshnarek.com" target="_blank" rel="noopener noreferrer">by Kosh Narek</a>
+            <a href="https://koshnarek.com" target="_blank" rel="noopener noreferrer" data-i18n="byAuthor">by Kosh Narek</a>
           </span>
         </footer>
       </section>

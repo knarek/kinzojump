@@ -13,6 +13,7 @@ An endless runner: help Kinzo, a little ginger dog, race along the trail, dodge 
   - **↑** jumps over rocks and perched crows.
   - **↓** makes Kinzo crawl under tables and dodge swooping crows.
 - Press **Esc** or **P** to pause or resume.
+- Choose English or Portuguese from the language selector beside the pause button; your choice is saved in the browser.
 
 On-screen touch controls are also available on mobile devices.
 
@@ -42,5 +43,6 @@ Then visit <http://localhost:8000>.
 ## Files
 
 - `index.html` — page structure and SVG scene.
+- `kinzo-icon.svg` — Kinzo's circular face icon, used as the logo and favicon.
 - `style.css` — styles and responsive layout.
 - `game.js` — controls, animations, obstacles, and game rules.
