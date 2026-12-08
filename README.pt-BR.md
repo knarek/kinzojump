@@ -1,4 +1,4 @@
-# Kinzo Jump
+# <img src="kinzo-icon.svg" alt="Ícone do Kinzo" width="64" height="64" align="absmiddle"> Kinzo Jump
 
 [English](README.md) | **Português**
 
