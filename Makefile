@@ -12,7 +12,6 @@ install:
 	git -C "$(INSTALL_REPO)" add -- $(INSTALL_FILES)
 	if ! git -C "$(INSTALL_REPO)" diff --cached --quiet -- $(INSTALL_FILES); then \
 		git -C "$(INSTALL_REPO)" commit -m "Update Kinzo Jump assets" \
-			-m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \
 			-- $(INSTALL_FILES); \
 	fi
 	git -C "$(INSTALL_REPO)" push
