@@ -1,0 +1,46 @@
+# Kinzo Jump
+
+**English** | [Português](README.pt-BR.md)
+
+An endless runner: help Kinzo, a little ginger dog, race along the trail, dodge obstacles, and see how far you can go.
+
+## How to play
+
+- Click **Start Adventure** or press **Space**.
+- Use the arrow keys:
+  - **←** slows Kinzo down.
+  - **→** speeds him up — needed to jump over large rocks.
+  - **↑** jumps over rocks and perched crows.
+  - **↓** makes Kinzo crawl under tables and dodge swooping crows.
+- Press **Esc** or **P** to pause or resume.
+
+On-screen touch controls are also available on mobile devices.
+
+## Along the trail
+
+- Parallax mountains and trees, with the scenery darkening as evening falls.
+- Rocks in different sizes and tables with cats.
+- Crows that appear as the adventure progresses: some swoop down, while a few may land on the trail and need to be jumped over.
+- Distance and best score, saved in the browser.
+
+## Run locally
+
+No dependencies or build step are required. Open `index.html` in a browser, or start a static server from the project directory:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Technologies
+
+- HTML, CSS, and vanilla JavaScript.
+- SVG vector illustrations.
+- DM Sans and Fredoka fonts are loaded from Google Fonts; fallback fonts are used when offline.
+
+## Files
+
+- `index.html` — page structure and SVG scene.
+- `style.css` — styles and responsive layout.
+- `game.js` — controls, animations, obstacles, and game rules.
