@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Kinzo Jump — uma aventura sem fim",
+  "short_name": "Kinzo Jump",
+  "description": "Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5ead1",
+  "theme_color": "#f5ead1",
+  "icons": [
+    {
+      "src": "kinzo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kinzo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

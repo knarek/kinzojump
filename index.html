@@ -4,13 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5ead1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta
       name="description"
       content="Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim."
       data-i18n-content="description"
     />
     <title data-i18n="pageTitle">Kinzo Jump — uma aventura sem fim</title>
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="kinzo-icon.svg" />
+    <link rel="apple-touch-icon" href="kinzo-icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,6 +37,7 @@
             <option value="pt-BR">Português</option>
             <option value="en">English</option>
           </select>
+          <button class="install-button" id="install-button" type="button" data-i18n="installApp" hidden>Instalar app</button>
           <button class="icon-button" id="pause-button" type="button" aria-label="Pausar jogo" data-i18n-aria-label="pauseGame" disabled>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5v14M16 5v14" />

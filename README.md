@@ -17,6 +17,10 @@ An endless runner: help Kinzo, a little ginger dog, race along the trail, dodge 
 
 On-screen touch controls are also available on mobile devices.
 
+## Install and play offline
+
+In supported browsers, use **Install app** to add Kinzo Jump to your home screen. On mobile devices, you can also use the browser's install or “Add to Home Screen” option. After the game has loaded once while online, it can be opened and played offline.
+
 ## Along the trail
 
 - Parallax mountains and trees, with the scenery darkening as evening falls.
@@ -46,3 +50,5 @@ Then visit <http://localhost:8000>.
 - `kinzo-icon.svg` — Kinzo's circular face icon, used as the logo and favicon.
 - `style.css` — styles and responsive layout.
 - `game.js` — controls, animations, obstacles, and game rules.
+- `manifest.webmanifest` and `service-worker.js` — PWA installation and offline support.
+- `kinzo-icon-192.png` and `kinzo-icon-512.png` — installation icons.

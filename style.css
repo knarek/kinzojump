@@ -73,6 +73,19 @@ button { font: inherit; }
   cursor: pointer;
 }
 .language-select:focus-visible { outline: 2px solid #c76d43; outline-offset: 2px; }
+.install-button {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid #e6ddca;
+  border-radius: 13px;
+  background: rgba(255, 250, 240, .7);
+  color: #6f6b5d;
+  font: 600 11px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.install-button:hover { background: white; color: var(--rust); }
+.install-button:focus-visible { outline: 2px solid #c76d43; outline-offset: 2px; }
+.install-button[hidden] { display: none; }
 .sr-only {
   position: absolute;
   width: 1px;

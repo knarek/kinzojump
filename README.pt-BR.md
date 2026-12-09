@@ -17,6 +17,10 @@ Uma aventura infinita de plataforma: ajude Kinzo, um cachorrinho ruivo, a correr
 
 Também há controles táteis na tela para jogar em dispositivos móveis.
 
+## Instalar e jogar offline
+
+Em navegadores compatíveis, use **Instalar app** para adicionar o Kinzo Jump à tela inicial. Em dispositivos móveis, também é possível usar a opção de instalação ou “Adicionar à Tela de Início” do navegador. Depois de carregar uma vez com conexão, o jogo pode ser aberto e jogado offline.
+
 ## O que encontrar na trilha
 
 - Montanhas e árvores em paralaxe, com o cenário escurecendo ao anoitecer.
@@ -46,3 +50,5 @@ Depois, acesse <http://localhost:8000>.
 - `kinzo-icon.svg` — ícone circular do rosto do Kinzo, usado como logo e favicon.
 - `style.css` — estilos e layout responsivo.
 - `game.js` — controles, animações, obstáculos e regras do jogo.
+- `manifest.webmanifest` e `service-worker.js` — instalação e suporte offline do PWA.
+- `kinzo-icon-192.png` e `kinzo-icon-512.png` — ícones de instalação.

@@ -3,7 +3,7 @@
 INSTALL_DIR := ../koshnarek.com/kinzojump
 INSTALL_REPO := ../koshnarek.com
 INSTALL_PATH := kinzojump
-FILES := index.html kinzo-icon.svg style.css game.js
+FILES := index.html kinzo-icon.svg kinzo-icon-192.png kinzo-icon-512.png manifest.webmanifest service-worker.js style.css game.js
 INSTALL_FILES := $(addprefix $(INSTALL_PATH)/,$(FILES))
 
 install:

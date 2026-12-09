@@ -5,6 +5,7 @@
       description: "Corra com Kinzo por montanhas, pedras e mesas com gatos em uma aventura sem fim.",
       brandAria: "Kinzo Jump, início",
       languageLabel: "Idioma",
+      installApp: "Instalar app",
       pauseGame: "Pausar jogo",
       resumeGame: "Continuar jogo",
       tagline: "uma aventura sem fim",
@@ -59,6 +60,7 @@
       description: "Run with Kinzo through mountains, rocks, and tables with cats in an endless adventure.",
       brandAria: "Kinzo Jump, home",
       languageLabel: "Language",
+      installApp: "Install app",
       pauseGame: "Pause game",
       resumeGame: "Resume game",
       tagline: "an endless adventure",
@@ -138,6 +140,7 @@
   const gameoverOverlay = document.querySelector("#gameover-overlay");
   const pauseButton = document.querySelector("#pause-button");
   const languageSelect = document.querySelector("#language-select");
+  const installButton = document.querySelector("#install-button");
   const gameoverTitleLabel = document.querySelector("#gameover-title");
   const gameoverCopyLabel = document.querySelector("#gameover-copy");
   const startButton = document.querySelector("#start-button");
@@ -181,6 +184,7 @@
 
   let state = "ready";
   let language = localStorage.getItem("kinzo-language") === "en" ? "en" : "pt-BR";
+  let installPrompt = null;
   let gameResult = null;
   let lastFrame = 0;
   let elapsed = 0;
@@ -926,6 +930,24 @@
     applyLanguage();
   });
 
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+
   document.querySelectorAll("[data-control]").forEach((button) => {
     const key = button.dataset.control;
     button.addEventListener("pointerdown", (event) => {
@@ -949,4 +971,11 @@
   });
 
   setDogPose();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch((error) => console.error("Kinzo Jump: não foi possível registrar o service worker.", error));
+    });
+  }
 })();
