@@ -159,6 +159,7 @@ h1, h2, p { margin-top: 0; }
 .compact-card h2 { font-size: 27px; }
 
 .touch-controls { position: absolute; z-index: 2; right: 16px; bottom: 17px; display: none; gap: 5px; }
+.touch-controls-group { display: flex; gap: 5px; }
 .touch-controls button { width: 35px; height: 35px; border: 1px solid rgba(255, 250, 238, .6); border-radius: 10px; background: rgba(58, 65, 51, .38); color: white; font-size: 17px; font-weight: 700; backdrop-filter: blur(7px); touch-action: none; }
 .touch-controls button:active, .touch-controls button.pressed { background: rgba(203, 117, 76, .86); }
 
@@ -191,7 +192,7 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
   .controls-title { min-width: 125px; }
   .controls-separator { display: none; }
   .control-item { flex: 1; min-width: 125px; }
-  .touch-controls { display: flex; }
+  .touch-controls { left: 16px; display: flex; justify-content: space-between; }
 }
 
 @media (max-width: 480px) {
@@ -218,7 +219,8 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
   .frame-footer { gap: 7px; padding: 0 4px; font-size: 8px; }
   .frame-footer > span:first-child { max-width: 48%; white-space: normal; }
   #daylight-label { min-width: 87px; font-size: 8px; }
-  .touch-controls { right: 9px; bottom: 9px; gap: 4px; }
+  .touch-controls { left: 9px; right: 9px; bottom: 9px; }
+  .touch-controls-group { gap: 4px; }
   .touch-controls button { width: 32px; height: 32px; }
   .controls-panel { gap: 13px 9px; margin-top: 11px; padding: 11px; }
   .controls-title { min-width: calc(50% - 5px); }
